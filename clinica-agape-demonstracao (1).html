@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demonstração de site para a Clínica Dentária Ágape, em São Miguel Paulista.">
+  <title>Clínica Dentária Ágape | Demonstração</title>
+  <style>
+    :root {
+      --navy: #123b4a;
+      --teal: #1b7880;
+      --mint: #e9f5f2;
+      --cream: #fbfaf7;
+      --ink: #20333a;
+      --muted: #65777b;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #fff3cd; color: #674d03; text-align: center; padding: 9px 16px; font-size: 13px; font-weight: 700; }
+    header { background: rgba(255,255,255,.96); border-bottom: 1px solid #e8eeec; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1120px; margin: auto; padding: 17px 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 800; letter-spacing: .06em; font-size: 17px; }
+    .brand span { display: block; font-size: 10px; letter-spacing: .2em; color: var(--teal); margin-top: 2px; }
+    nav { display: flex; align-items: center; gap: 23px; font-size: 14px; color: #4e6268; }
+    nav a:hover { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 7px; font-weight: 700; border: 0; font-size: 14px; }
+    .btn-primary { background: var(--teal); color: white; }
+    .btn-outline { border: 1px solid var(--teal); color: var(--teal); background: transparent; }
+    .btn-disabled { background: #dce7e5; color: #536a6d; cursor: not-allowed; }
+    .hero { background: linear-gradient(115deg, #e9f5f2 0%, #f8fbf9 58%, #d9ece8 100%); }
+    .hero-inner { max-width: 1120px; min-height: 510px; margin: auto; padding: 80px 22px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 55px; }
+    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { color: var(--navy); font-size: clamp(38px, 5vw, 58px); line-height: 1.08; margin: 15px 0 20px; letter-spacing: -.04em; }
+    .hero p { color: #5d7074; font-size: 17px; max-width: 520px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .visual { min-height: 330px; border-radius: 22px; background: linear-gradient(145deg, #b8dcd5, #e5f2ef); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .visual:before, .visual:after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.65); }
+    .visual:before { width: 280px; height: 280px; }
+    .visual:after { width: 210px; height: 210px; }
+    .tooth { position: relative; z-index: 1; font-size: 126px; filter: drop-shadow(0 14px 14px rgba(18,59,74,.12)); }
+    section { padding: 78px 22px; }
+    .wrap { max-width: 1120px; margin: auto; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 38px; }
+    h2 { color: var(--navy); font-size: clamp(28px, 3vw, 38px); line-height: 1.2; margin: 9px 0 12px; }
+    .section-head p, .about p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: white; padding: 25px; border: 1px solid #e8efec; border-radius: 13px; box-shadow: 0 8px 25px rgba(18,59,74,.04); }
+    .card .symbol { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: var(--mint); color: var(--teal); font-size: 21px; margin-bottom: 15px; }
+    .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .about { background: #f0f7f4; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+    .about-art { min-height: 290px; border-radius: 18px; background: linear-gradient(135deg, #c5e2db, #edf6f2); display: grid; place-items: center; color: var(--teal); font-size: 92px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .contact-panel { background: white; border: 1px solid #e8efec; border-radius: 14px; padding: 28px; }
+    .contact-panel h3 { margin-top: 0; color: var(--navy); }
+    .contact-line { margin: 14px 0; color: var(--muted); }
+    .contact-line strong { color: var(--ink); display: block; }
+    .demo-note { font-size: 12px; color: #6b7778; margin-top: 13px; }
+    footer { background: var(--navy); color: #dbe9e8; padding: 28px 22px; text-align: center; font-size: 13px; }
+    footer strong { color: white; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { width: 100%; overflow-x: auto; gap: 17px; padding-bottom: 4px; white-space: nowrap; }
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 55px; gap: 35px; }
+      .visual { min-height: 230px; }
+      .tooth { font-size: 94px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      section { padding: 58px 18px; }
+    }
+    @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } .hero-actions .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">SITE DEMONSTRATIVO — botões de WhatsApp desativados nesta prévia</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio">ÁGAPE <span>CLÍNICA DENTÁRIA</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#clinica">A clínica</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Clínica Dentária Ágape</div>
+          <h1>Cuidado que transforma sorrisos.</h1>
+          <p>Seu sorriso merece atenção especial. Conheça a proposta da Clínica Dentária Ágape e encontre um espaço dedicado ao cuidado com a saúde bucal.</p>
+          <div class="hero-actions">
+            <button class="btn btn-disabled" type="button" disabled aria-disabled="true" title="Botão desativado nesta demonstração">WhatsApp — demonstração</button>
+            <a class="btn btn-outline" href="#tratamentos">Conheça os tratamentos</a>
+          </div>
+          <p class="demo-note">O contato pelo WhatsApp será configurado após a aprovação da clínica.</p>
+        </div>
+        <div class="visual" aria-label="Ilustração decorativa de um sorriso"><div class="tooth">✧</div></div>
+      </div>
+    </section>
+
+    <section id="tratamentos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Cuidado e prevenção</div>
+          <h2>Conheça os tratamentos</h2>
+          <p>Uma apresentação dos serviços que podem ser destacados no site. A lista deve ser confirmada pela clínica antes da publicação oficial.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="symbol">✦</div><h3>Limpeza e prevenção</h3><p>Cuidados para ajudar a manter a saúde bucal em dia.</p></article>
+          <article class="card"><div class="symbol">☼</div><h3>Clareamento</h3><p>Converse com a equipe sobre as opções de clareamento disponíveis.</p></article>
+          <article class="card"><div class="symbol">⌁</div><h3>Ortodontia</h3><p>Avaliação e orientação sobre tratamentos ortodônticos.</p></article>
+          <article class="card"><div class="symbol">✚</div><h3>Restaurações</h3><p>Cuidados restauradores conforme a avaliação odontológica.</p></article>
+          <article class="card"><div class="symbol">◈</div><h3>Implantes</h3><p>Informações e avaliação sobre possibilidades de reabilitação.</p></article>
+          <article class="card"><div class="symbol">♡</div><h3>Avaliação odontológica</h3><p>Um primeiro passo para entender as necessidades do seu sorriso.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="clinica">
+      <div class="wrap about-grid">
+        <div class="about-art" aria-hidden="true">✧</div>
+        <div>
+          <div class="eyebrow">A clínica</div>
+          <h2>Cuidar do sorriso é cuidar de você.</h2>
+          <p>A Clínica Dentária Ágape pode usar este espaço para apresentar sua equipe, estrutura e forma de atendimento. O conteúdo institucional será ajustado com as informações aprovadas pela clínica.</p>
+          <a class="btn btn-outline" href="#contato">Ver contato e localização</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Estamos por perto</div>
+          <h2>Entre em contato</h2>
+          <p>Confira os dados de contato e localização apresentados nesta demonstração.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Clínica Dentária Ágape</h3>
+            <div class="contact-line"><strong>Telefone / WhatsApp informado</strong>(11) 94161-9527</div>
+            <div class="contact-line"><strong>Endereço informado</strong>Av. Marechal Tito, 488, Loja 1<br>São Miguel Paulista, São Paulo – SP</div>
+            <button class="btn btn-disabled" type="button" disabled aria-disabled="true">WhatsApp desativado na prévia</button>
+            <p class="demo-note">Número e endereço precisam ser confirmados pela clínica.</p>
+          </div>
+          <div class="contact-panel">
+            <h3>Localização</h3>
+            <p class="contact-line">São Miguel Paulista · São Paulo</p>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Av.+Marechal+Tito,+488,+S%C3%A3o+Miguel+Paulista,+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Consultar no Google Maps</a>
+            <p class="demo-note">O endereço exibido é uma informação de demonstração, sujeita à confirmação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ÁGAPE CLÍNICA DENTÁRIA</strong><br>
+    Demonstração de site — não representa uma página oficial aprovada pela clínica.<br>
+    Informações, serviços, endereço, telefone, horários e dados profissionais devem ser confirmados antes da publicação.
+  </footer>
+</body>
+</html>
